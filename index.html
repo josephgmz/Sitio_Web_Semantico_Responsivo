@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programación Orientada a Objetos</title>
+    <!-- Añadido el enlace a la fuente de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-background: #1a202c; 
+            --color-surface: #2d3748;   
+            --color-primary: #4299e1;   
+            --color-text-primary: #edf2f7; 
+            --color-text-secondary: #a0aec0; 
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            /* Asegurándonos que la fuente Inter se use */
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text-primary);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1, h2, h3 {
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 0.5rem;
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Header y Navegación --- */
+        header {
+            background-color: var(--color-surface);
+            color: var(--color-text-primary);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            border-bottom: 2px solid var(--color-primary);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        header h1 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        /* --- Elementos del Menú Móvil (Ocultos por defecto) --- */
+        .menu-toggle, .close-menu {
+            display: none; /* Ocultos en desktop */
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--color-text-primary);
+        }
+
+        .menu-toggle {
+            /* Estilos del botón hamburguesa */
+            flex-direction: column;
+            justify-content: space-around;
+            width: 30px;
+            height: 25px;
+            padding: 0;
+            z-index: 110; /* Asegura que esté visible */
+        }
+        .menu-toggle .bar {
+            width: 100%;
+            height: 3px;
+            background-color: var(--color-text-primary);
+            border-radius: 2px;
+        }
+
+        .close-menu {
+            /* Estilos del botón 'X' */
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        /* --- Secciones --- */
+        section {
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--color-surface);
+        }
+        
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+        }
+
+        .unidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 2rem;
+        }
+
+        article {
+            background-color: var(--color-surface);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        article:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        article ul {
+            padding-left: 20px;
+        }
+        
+        article li {
+            margin-bottom: 0.5rem;
+            color: var(--color-text-secondary);
+        }
+
+        aside {
+            background-color: #273043;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--color-primary);
+        }
+
+        .multimedia-grid {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        figure {
+            margin: 0;
+            background-color: var(--color-surface);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1 1 300px; 
+        }
+
+        figure img, figure iframe {
+            max-width: 100%; 
+            height: auto;
+            border-radius: 4px;
+            display: block; 
+        }
+        
+        figure iframe {
+            aspect-ratio: 16 / 9;
+            width: 100%; 
+        }
+
+        figcaption {
+            margin-top: 0.8rem;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            background-color: var(--color-surface);
+            color: var(--color-text-secondary);
+        }
+
+
+        /* --- Media Query para Tablet (SIN CAMBIOS) --- */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            header .container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* --- Media Query para Celular (CON MENÚ HAMBURGUESA) --- */
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .hero {
+                padding: 2rem 0;
+            }
+
+            /* 1. Ajustar header */
+            header .container {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                /* Damos un padding y altura fijos al header en móvil */
+                padding: 0 1.5rem; 
+                height: 60px;
+            }
+            
+            header h1 {
+                /* Ajustamos el título del header para que quepa */
+                font-size: 1.25rem;
+            }
+
+
+            /* 2. Mostrar botón de hamburguesa */
+            .menu-toggle {
+                display: flex;
+            }
+
+            /* 3. Transformar NAV en panel de pantalla completa */
+            nav {
+                position: fixed;
+                top: 0;
+                right: 0;
+                width: 100%; /* Ocupa toda la pantalla */
+                height: 100%;
+                background: var(--color-background);
+                
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                
+                /* Oculto por defecto, deslizado a la derecha */
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+                z-index: 105; /* Por encima del header */
+            }
+
+            /* 4. Estado activo para mostrar el NAV */
+            nav.nav-active {
+                transform: translateX(0);
+            }
+
+            /* 5. Estilos de links dentro del menú móvil */
+            nav ul {
+                display: flex; /* Hacemos visible la lista */
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+            }
+
+            nav a {
+                /* Hacemos los enlaces más grandes para tocar */
+                font-size: 1.5rem;
+            }
+
+            /* 6. Mostrar el botón de cerrar 'X' */
+            .close-menu {
+                display: block;
+                z-index: 110; /* Asegura que esté visible sobre el nav */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>POO</h1>
+            <!-- El 'nav' ahora tiene un ID para el JS -->
+            <nav id="nav-menu">
+                <!-- Botón de cerrar (solo visible en móvil) -->
+                <button class="close-menu" id="close-menu-btn">&times;</button>
+                <ul>
+                    <!-- Enlaces ahora tienen una clase 'nav-link' para el JS -->
+                    <li><a href="#proposito" class="nav-link">Propósito</a></li>
+                    <li><a href="#unidades" class="nav-link">Unidades</a></li>
+                    <li><a href="#multimedia" class="nav-link">Multimedia</a></li>
+                </ul>
+            </nav>
+            <!-- Botón de hamburguesa (solo visible en móvil) -->
+            <button class="menu-toggle" id="menu-toggle-btn">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>Programación Orientada a Objetos</h1>
+        </section>
+        
+        <aside>
+             <p><strong>Programa Educativo:</strong> Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital</p>
+             <p><strong>Cuatrimestre:</strong> Tercero</p>
+        </aside>
+
+        <section id="proposito">
+            <h2>Propósito de Aprendizaje</h2>
+            <article>
+                <p>
+                    El estudiante analizará, diseñará y codificará algoritmos computacionales a través del paradigma de programación orientado a objetos para resolver problemas del ámbito productivo e implementar soluciones eficientes.
+                </p>
+            </article>
+        </section>
+
+        <section id="unidades">
+            <h2>Unidades de Aprendizaje</h2>
+            <div class="unidades-grid">
+                
+                <article>
+                    <h3>Unidad I: Modelado</h3>
+                    <ul>
+                        <li>Conceptos del paradigma orientado a objetos (clases, objetos, herencia, etc.)</li>
+                        <li>Concepto y elementos de casos de uso</li>
+                        <li>Modelado UML (Diagramas de clases, objetos, secuencia, etc.)</li>
+                        <li>Patrones básicos de diseño (singleton, factory, observer)</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3>Unidad II: Sintaxis y Documentación</h3>
+                    <ul>
+                        <li>Sintaxis de un lenguaje de programación orientado a objetos</li>
+                        <li>Programación de objetos gráficos</li>
+                        <li>Eventos en objetos gráficos</li>
+                        <li>Clases, objetos, atributos y métodos</li>
+                        <li>Herencia y polimorfismo</li>
+                        <li>Encapsulamiento e instanciamiento</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3>Unidad III: Gestión de Datos y Buenas Prácticas</h3>
+                    <ul>
+                        <li>Adquisición, procesamiento y almacenamiento de datos</li>
+                        <li>Conexión y consulta de base de datos</li>
+                        <li>Documentación de código y de aplicación (manual de usuario)</li>
+                        <li>Buenas prácticas de codificación (clean code)</li>
+                        <li>Principios de SOLID</li>
+                    </ul>
+                </article>
+
+                <article>
+                    <h3>Unidad IV: Entornos y Diseño de Aplicaciones</h3>
+                    <ul>
+                        <li>Entornos de desarrollo integrados (IDEs)</li>
+                        <li>Diseño de Aplicaciones Orientadas a Objetos</li>
+                        <li>Integración con bases de datos</li>
+                        <li>Pruebas Unitarias y Control de Excepciones</li>
+                        <li>Control de Versiones</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+        
+        <section id="multimedia">
+            <h2>Multimedia</h2>
+            <div class="multimedia-grid">
+                
+                <figure>
+                    <!-- Añadido 'onerror' para mostrar un placeholder si la imagen falla -->
+                    <img src="fotos/UML_POO.png" alt="Ejemplo de un diagrama de clases UML."
+                         onerror="this.src='https://placehold.co/400x250/2d3748/edf2f7?text=UML_POO.png'; this.onerror=null;">
+                    <figcaption>UML</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="fotos/CODIGO_POO.png" alt="Fragmento de código de programación orientada a objetos."
+                         onerror="this.src='https://placehold.co/400x250/2d3748/edf2f7?text=CODIGO_POO.png'; this.onerror=null;">
+                    <figcaption>Codigo POO</figcaption>
+                </figure>
+                
+                <figure>
+                    <iframe src="https://www.youtube.com/embed/cDNMe56I8LU?si=5pNP1RDMYWY3IhgD" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <figcaption>Video</figcaption>
+                </figure>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Joseph Paredes - Sitio Web Semántico</p>
+    </footer>
+
+    <!-- --- Script para el Menú Móvil --- -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Seleccionamos los elementos del DOM
+            const menuToggle = document.getElementById('menu-toggle-btn');
+            const navMenu = document.getElementById('nav-menu');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            // Función para ABRIR el menú
+            const openMenu = () => {
+                navMenu.classList.add('nav-active');
+            };
+
+            // Función para CERRAR el menú
+            const closeMenu = () => {
+                navMenu.classList.remove('nav-active');
+            };
+
+            // Abrir menú al hacer clic en la hamburguesa
+            menuToggle.addEventListener('click', openMenu);
+
+            // Cerrar menú al hacer clic en la 'X'
+            closeMenuBtn.addEventListener('click', closeMenu);
+
+            // Cerrar menú al hacer clic en CUALQUIER enlace
+            // Esto permite que el 'scroll-behavior: smooth' funcione
+            navLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        });
+    </script>
+
+</body>
+</html>
+
